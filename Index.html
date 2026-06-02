@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wedding Seating Guide</title>
+<style>
+body{font-family:Arial,sans-serif;max-width:700px;margin:40px auto;padding:20px;text-align:center}
+input{width:80%;padding:12px;font-size:16px}
+button{padding:12px 20px;font-size:16px;margin-top:10px}
+#result{margin-top:20px;font-size:22px;font-weight:bold}
+</style>
+</head>
+<body>
+<h1>Welcome to Our Wedding</h1>
+<p>Enter your name to find your table.</p>
+
+<input id="guestName" placeholder="Enter your name">
+<br>
+<button onclick="findTable()">Find My Table</button>
+
+<div id="result"></div>
+
+<script>
+const guests = [
+  {name:"Lea Mae L. Ortega-Cerdeña", table:"3"},
+  {name:"Jenny Luz R. Solomo-Manlangit", table:"3"},
+  {name:"Karen Cruzata", table:"VIP 2"}
+];
+
+function findTable(){
+  const name = document.getElementById("guestName").value.trim().toLowerCase();
+
+  const matches = guests.filter(g =>
+    g.name.toLowerCase().includes(name)
+  );
+
+  const result = document.getElementById("result");
+
+  if(name === ""){
+    result.innerHTML = "Please enter a name.";
+    return;
+  }
+
+  if(matches.length === 1){
+    result.innerHTML = `Hello ${matches[0].name}!<br>Your table is <b>${matches[0].table}</b>.`;
+  } else if(matches.length > 1){
+    result.innerHTML = matches.map(m =>
+      `${m.name} — Table ${m.table}`
+    ).join("<br>");
+  } else {
+    result.innerHTML = "AN KAYANG DI MAN IMBITADO MAG IYAN IKA";
+  }
+}
+</script>
+</body>
+</html>
